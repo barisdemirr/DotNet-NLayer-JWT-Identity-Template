@@ -18,44 +18,6 @@ namespace auth.Presentation.Controllers
             _userService = userService;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
-        {
-            var users = await _userService.TGetAllAsync();
-
-            if (users != null)
-            {
-                return Ok(users); 
-            }
-
-            return BadRequest("Veriler getirilemedi.");
-        }
-
-
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(int id)
-        {
-            var user = await _userService.TGetByIdAsync(id);
-
-            if (user == null)
-                return NotFound($"{id} numaralı avukat bulunamadı.");
-
-            return Ok(user);
-        }
-
-
-        [HttpDelete("delete/{id}")]
-        public async Task<IActionResult> Delete(int id)
-        {
-            var user = await _userService.TGetByIdAsync(id);
-
-            if (user == null) return NotFound();
-
-            await _userService.TDeleteAsync(user);
-
-            return Ok("Successful");
-        }
-
 
 
         [HttpPost("register")]
